@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-paper-text dark:bg-ink dark:text-ink-text antialiased;
+  }
+  ::selection {
+    @apply bg-lead-300 text-lead-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-lead-600 dark:text-spring-400;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lead-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:focus-visible:ring-offset-ink;
+  }
+  .btn-primary {
+    @apply btn bg-lead-600 px-6 py-3 text-white hover:bg-lead-700 active:bg-lead-800 dark:bg-spring-400 dark:text-ink dark:hover:bg-spring-500;
+  }
+  .btn-secondary {
+    @apply btn border border-paper-border px-6 py-3 text-paper-text hover:border-lead-400 hover:text-lead-700 dark:border-ink-border dark:text-ink-text dark:hover:border-spring-400 dark:hover:text-spring-400;
+  }
+
+  .card {
+    @apply border border-paper-border bg-paper-surface dark:border-ink-border dark:bg-ink-surface;
+  }
+}
+
+/* Animated dashed "data flow" line used by the hero link diagram */
+@keyframes rl-dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.rl-dash {
+  stroke-dasharray: 6 6;
+  animation: rl-dash-flow 1.8s linear infinite;
+}
+
+/* Soft pulse behind the hub node in the hero diagram */
+@keyframes rl-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+}
+.rl-pulse {
+  animation: rl-pulse 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Scroll-triggered fade-up reveal, toggled by the <Reveal> component */
+@keyframes rl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rl-reveal {
+  opacity: 0;
+}
+.rl-reveal.rl-visible {
+  animation: rl-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-dash,
+  .rl-pulse,
+  .rl-reveal.rl-visible {
+    animation: none !important;
+  }
+  .rl-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
